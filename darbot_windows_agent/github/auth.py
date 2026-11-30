@@ -4,7 +4,7 @@ import os
 from typing import Tuple
 from darbot_windows_agent.github.views import GitHubCLI
 from darbot_windows_agent.desktop import Desktop
-from langchain.tools import tool
+from langchain_core.tools import tool
 
 class GitHubAuth:
     """GitHub authentication management"""

@@ -1,9 +1,8 @@
-from pydantic import BaseModel,Field
+from pydantic import BaseModel, Field, ConfigDict
 from typing import Literal
 
 class SharedBaseModel(BaseModel):
-    class Config:
-        extra='allow'
+    model_config = ConfigDict(extra='allow')
 
 class Done(SharedBaseModel):
     answer:str = Field(...,description="the detailed final answer to the user query in proper markdown format",examples=["The task is completed successfully."])

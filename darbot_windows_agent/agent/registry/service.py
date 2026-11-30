@@ -1,10 +1,10 @@
 from darbot_windows_agent.agent.registry.views import Tool as ToolData, ToolResult
 from darbot_windows_agent.desktop import Desktop
-from langchain.tools import Tool
+from langchain_core.tools import BaseTool
 from textwrap import dedent
 
 class Registry:
-    def __init__(self,tools:list[Tool]):
+    def __init__(self,tools:list[BaseTool]):
         self.tools=tools
         self.tools_registry=self.registry()
 

@@ -1,7 +1,7 @@
 from darbot_windows_agent.agent.registry.views import ToolResult
 from darbot_windows_agent.agent.views import AgentStep, AgentData
 from darbot_windows_agent.desktop.views import DesktopState
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 from importlib.resources import files
 from datetime import datetime
 from getpass import getuser

@@ -7,7 +7,6 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from darbot_windows_agent.agent.registry.views import ToolResult
 from darbot_windows_agent.agent.registry.service import Registry
 from darbot_windows_agent.agent.prompt.service import Prompt
-from live_inspect.watch_cursor import WatchCursor
 from langchain_core.tools import BaseTool
 from darbot_windows_agent.desktop import Desktop
 from rich.markdown import Markdown
@@ -16,6 +15,17 @@ from termcolor import colored
 from textwrap import shorten
 from typing import Literal
 import logging
+
+# Fallback WatchCursor if live_inspect is not available
+try:
+    from live_inspect.watch_cursor import WatchCursor
+except ImportError:
+    class WatchCursor:
+        """Fallback WatchCursor implementation"""
+        def start(self):
+            pass
+        def stop(self):
+            pass
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)

@@ -6,7 +6,7 @@ from textwrap import dedent
 from darbot_windows_agent.agent.registry.service import Registry
 from darbot_windows_agent.agent.registry.views import Tool as ToolData, ToolResult
 from darbot_windows_agent.desktop import Desktop
-from langchain.tools import Tool as LangchainTool
+from langchain_core.tools import BaseTool as LangchainTool
 
 
 # #############################################################################
